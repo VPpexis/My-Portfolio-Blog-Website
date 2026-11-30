@@ -16,15 +16,17 @@ The project addressed two connected needs: helping customers choose plants with 
 
 Before the final model with its printed PCB, we built V1. The earlier layout and internal-wiring photo show this first version of the hardware. This stage brought the main circuit, separate button circuit, modules, and enclosure together.
 
-The March 2022 chat captures decisions that are easy to miss in a finished-project photo: using connectors for the LCD, ESP module, and barcode reader, powering the ESP, and choosing between a two-layer board and a single-layer board with jumper wires. [Project discussion](https://www.messenger.com/t/3825527334157111)
+At this stage, we had to decide how to connect the LCD, ESP module, and barcode reader, how to power the ESP, and whether to use a two-layer board or a single-layer board with jumper wires. [Project discussion](https://www.messenger.com/t/3825527334157111)
 
-The May report documents **two single-layer PCBs** designed in Eagle: a main circuit and a separate button circuit, with jumper wires used to route connections. The button-priority encoder used AND, OR, and NOT gates to encode the operation inputs. The enclosure then had to accommodate the boards, modules, wiring, and controls.
+The V1 design used **two single-layer PCBs** designed in Eagle: a main circuit and a separate button circuit, with jumper wires used to route connections. The button-priority encoder used AND, OR, and NOT gates to encode the operation inputs. The enclosure then had to accommodate the boards, modules, wiring, and controls.
 
 ![The earlier PCB layout for the V1 model, shared by Krystine on March 8, 2022. It shows the View, Add, Remove, and Pay controls and connections for the LCD, barcode module, and ESP8266.](/assets/blog/plant-shop-design-project/2022-03-08-pcb-layout.png)
 
 *The earlier PCB layout for the V1 model, shared by Krystine on March 8, 2022. It shows the View, Add, Remove, and Pay controls and connections for the LCD, barcode module, and ESP8266.*
 
 The internal view shows how the V1 board, connectors, and wiring fitted together inside the prototype.
+
+Developing and building V1 involved a lot of trial and error. Each setback taught us more about PCB design, assembly, and troubleshooting. Some connections could not be routed on a single copper layer without crossing other traces, so we used copper-wire jumpers to complete them.
 
 ![Inside the V1 prototype: the board, connectors, and wiring.](/assets/blog/plant-shop-design-project/2022-05-12-internal-board-and-wiring.jpg)
 
@@ -115,8 +117,6 @@ The full circuit places the **ATmega328P** at the center. The four operation inp
 
 Each button connects its named signal to `5V_IN` when pressed. A 22 kΩ resistor connects that signal to ground, providing a defined low state when the button is released. The four named signals leave through the BUTTON connector for the main circuit. The LED has a separate series resistor marked 290 Ω. This schematic explains the electrical behavior, while the button-module PCB layout below shows the corresponding physical arrangement.
 
-[Open the button schematic in EasyEDA](https://easyeda.com/editor#id=6f9adb13dbee4b4dbda87503793644f0).
-
 ### My final PCB designs in EasyEDA
 
 The main-board layout brings the controller and logic footprints, power connections, and NodeMCU footprint onto one board. Its signal names include the four shopping operations, serial TX/RX, and I²C SDA/SCL. In the conceptual framework, this board connects the physical inputs to the processing and communication hardware: the button operation must reach the controller, and the device must exchange information with the cloud through the ESP8266.
@@ -133,15 +133,15 @@ The separate `button-module` places four push-button footprints in a two-by-two 
 
 ### From layout to a fabricated board
 
-The fabrication archive documents a later manufactured revision beyond the single-layer design described in the May report. The recovered production archive contains top and bottom copper, two inner copper layers, solder masks, top silkscreen, board outline, and plated/non-plated drill files. The order verifies fabrication of the matching main board; it does not establish that the separate button module was included in that order or that this revision was the one used in the report’s earlier tests.
-
-[Download the final main-board Gerber and drill files](/assets/blog/plant-shop-design-project/plant-shop-main-pcb-gerbers-2022-07-07.zip)
+The fabrication archive documents a later manufactured revision beyond the single-layer design. The recovered production archive contains top and bottom copper, two inner copper layers, solder masks, top silkscreen, board outline, and plated/non-plated drill files. The order verifies fabrication of the matching main board; it does not establish that the separate button module was included in that order or that this revision was the one used in the report’s earlier tests.
 
 The two PCB layouts document component placement and physical routing; the circuit schematics above explain the electrical connections. Both views complement the conceptual framework.
 
 ## The final model with the printed PCB
 
-The August photo set shows the final model with its printed PCB inside the enclosure. Compared with the V1 internal view above, these photos show the completed exterior, including the LCD, four operation buttons, and scanner opening.
+We developed the final model to complete the requirements for our design project. We had already demonstrated the working V1 prototype, but the panel asked us to improve its physical presentation. For the final revision, we had the PCB fabricated, eliminating the copper-wire jumpers used in V1, and improved the enclosure.
+
+The photos below show the final model with its printed PCB inside the enclosure and the finished exterior, including the LCD, four operation buttons, and scanner opening.
 
 ![The powered final model with its printed PCB inside the enclosure. This photo was shared in our project chat on August 14, 2022; the original capture date is unconfirmed.](/assets/blog/plant-shop-design-project/2022-prototype-powered-enclosure.jpg)
 
