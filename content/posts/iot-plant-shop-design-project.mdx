@@ -12,9 +12,31 @@ In May 2022, our team documented the **IoT-based Plant Guide, Inventory and Bill
 
 The project addressed two connected needs: helping customers choose plants with suitable care requirements, and helping the seller keep track of orders, stock, and bills. Our solution combined a portable barcode-scanning device, customer and seller mobile-app accounts, and Firebase. Looking back at the final report alongside the code and photos gives a fuller picture of what we built.
 
-![The powered final model with its printed PCB inside the enclosure. This photo was shared in our project chat on August 14, 2022; the original capture date is unconfirmed.](/assets/blog/plant-shop-design-project/2022-prototype-powered-enclosure.jpg)
+## V1: building the first prototype
 
-*The powered final model with its printed PCB inside the enclosure. This photo was shared in our project chat on August 14, 2022; the original capture date is unconfirmed.*
+Before the final model with its printed PCB, we built V1. The earlier layout and internal-wiring photo show this first version of the hardware. This stage brought the main circuit, separate button circuit, modules, and enclosure together.
+
+The March 2022 chat captures decisions that are easy to miss in a finished-project photo: using connectors for the LCD, ESP module, and barcode reader, powering the ESP, and choosing between a two-layer board and a single-layer board with jumper wires. [Project discussion](https://www.messenger.com/t/3825527334157111)
+
+The May report documents **two single-layer PCBs** designed in Eagle: a main circuit and a separate button circuit, with jumper wires used to route connections. The button-priority encoder used AND, OR, and NOT gates to encode the operation inputs. The enclosure then had to accommodate the boards, modules, wiring, and controls.
+
+![The earlier PCB layout for the V1 model, shared by Krystine on March 8, 2022. It shows the View, Add, Remove, and Pay controls and connections for the LCD, barcode module, and ESP8266.](/assets/blog/plant-shop-design-project/2022-03-08-pcb-layout.png)
+
+*The earlier PCB layout for the V1 model, shared by Krystine on March 8, 2022. It shows the View, Add, Remove, and Pay controls and connections for the LCD, barcode module, and ESP8266.*
+
+The internal view shows how the V1 board, connectors, and wiring fitted together inside the prototype.
+
+![Inside the V1 prototype: the board, connectors, and wiring.](/assets/blog/plant-shop-design-project/2022-05-12-internal-board-and-wiring.jpg)
+
+*Inside the V1 prototype: the board, connectors, and wiring.*
+
+Power and input behavior also shaped the design. The report records a move from one 9V battery to two in parallel after the original supply proved insufficient, and the addition of pull-down resistors for the buttons. These were historical prototype choices. The report’s own recommendations later called for improving the power supply.
+
+Another photo from the earlier development period records a powered prototype in April 2022.
+
+![A personal photo with a powered prototype, recorded in Google Photos on April 29, 2022.](/assets/blog/plant-shop-design-project/2022-04-29-prototype-portrait.jpg)
+
+*A personal photo with a powered prototype, recorded in Google Photos on April 29, 2022.*
 
 ## Conceptual framework: from a scan to a completed order
 
@@ -55,10 +77,6 @@ The four operations formed the shopping workflow:
 
 The customer still proceeded to the cashier to pay. The system automated order preparation, billing, and inventory updates rather than collecting money electronically.
 
-![A front view of the final model with its printed PCB, showing the LCD, physical buttons, and scanner opening. Shared in the August 2022 photo set.](/assets/blog/plant-shop-design-project/2022-prototype-front-scanner-view.jpg)
-
-*A front view of the final model with its printed PCB, showing the LCD, physical buttons, and scanner opening. Shared in the August 2022 photo set.*
-
 ## Connecting the device to the cloud
 
 The ATmega328P handled the device’s local interface and operation inputs. The ESP8266 provided the connection between the device and Firebase, while the mobile app accessed the shared cloud data.
@@ -77,24 +95,9 @@ The customer could enter the PIN displayed on the device to connect to the corre
 
 *Actual customer-app purchase screen, extracted from Appendix F, printed p. 123 (PDF page 130). This example shows 10 Dumbcane plants at ₱390 each, totaling ₱3,900.*
 
-## Explore the project on GitHub
+## From circuit schematics to the final PCB
 
-The project source is now available in two public repositories under my GitHub account:
-
-| Repository | Contents |
-| --- | --- |
-| [VPpexis/DesignProjectApp](https://github.com/VPpexis/DesignProjectApp) | Flutter/Dart mobile-app fork, with a README covering the architecture, legacy setup, and unfinished integrations. |
-| [VPpexis/plant-shop-firmware](https://github.com/VPpexis/plant-shop-firmware) | Eight archived ATmega328P, ESP8266/NodeMCU, and LCD experiment sketches recovered from Google Drive, with configuration templates and source-provenance notes. |
-
-The firmware repository keeps differently named and identically named-but-distinct Drive variants separate. Original credentials and private-key material were excluded, and the ESP8266 sketches use local configuration files with committed placeholder templates. The wireless module uses an ESP8266; the archive does not contain an ESP32 implementation.
-
-These repositories preserve development work rather than a verified release of every feature tested in the report. The app still includes temporary plant data and placeholder inventory views. The firmware variants have documented limitations and have not been compiled or tested on hardware during archival. The repository READMEs explain the setup and remaining work.
-
-## Designing the board and enclosure together
-
-The March 2022 chat captures decisions that are easy to miss in a finished-project photo: using connectors for the LCD, ESP module, and barcode reader, powering the ESP, and choosing between a two-layer board and a single-layer board with jumper wires. [Project discussion](https://www.messenger.com/t/3825527334157111)
-
-The May report documents **two single-layer PCBs** designed in Eagle: a main circuit and a separate button circuit, with jumper wires used to route connections. The button-priority encoder used AND, OR, and NOT gates to encode the operation inputs. The enclosure then had to accommodate the boards, modules, wiring, and controls.
+The circuit drawings explain the electrical connections behind the prototype, while the later PCB layouts document the next hardware revision.
 
 ### Circuit schematics: how the hardware connects
 
@@ -136,25 +139,36 @@ The fabrication archive documents a later manufactured revision beyond the singl
 
 The two PCB layouts document component placement and physical routing; the circuit schematics above explain the electrical connections. Both views complement the conceptual framework.
 
-Power and input behavior also shaped the design. The report records a move from one 9V battery to two in parallel after the original supply proved insufficient, and the addition of pull-down resistors for the buttons. These were historical prototype choices. The report’s own recommendations later called for improving the power supply.
+## The final model with the printed PCB
 
-![The earlier PCB layout for the V1 model, shared by Krystine on March 8, 2022. It shows the View, Add, Remove, and Pay controls and connections for the LCD, barcode module, and ESP8266.](/assets/blog/plant-shop-design-project/2022-03-08-pcb-layout.png)
+The August photo set shows the final model with its printed PCB inside the enclosure. Compared with the V1 internal view above, these photos show the completed exterior, including the LCD, four operation buttons, and scanner opening.
 
-*The earlier PCB layout for the V1 model, shared by Krystine on March 8, 2022. It shows the View, Add, Remove, and Pay controls and connections for the LCD, barcode module, and ESP8266.*
+![The powered final model with its printed PCB inside the enclosure. This photo was shared in our project chat on August 14, 2022; the original capture date is unconfirmed.](/assets/blog/plant-shop-design-project/2022-prototype-powered-enclosure.jpg)
 
-![Inside the V1 prototype: the board, connectors, and wiring.](/assets/blog/plant-shop-design-project/2022-05-12-internal-board-and-wiring.jpg)
+*The powered final model with its printed PCB inside the enclosure. This photo was shared in our project chat on August 14, 2022; the original capture date is unconfirmed.*
 
-*Inside the V1 prototype: the board, connectors, and wiring.*
+![A front view of the final model with its printed PCB, showing the LCD, physical buttons, and scanner opening. Shared in the August 2022 photo set.](/assets/blog/plant-shop-design-project/2022-prototype-front-scanner-view.jpg)
+
+*A front view of the final model with its printed PCB, showing the LCD, physical buttons, and scanner opening. Shared in the August 2022 photo set.*
+
+## Explore the project on GitHub
+
+The project source is now available in two public repositories under my GitHub account:
+
+| Repository | Contents |
+| --- | --- |
+| [VPpexis/DesignProjectApp](https://github.com/VPpexis/DesignProjectApp) | Flutter/Dart mobile-app fork, with a README covering the architecture, legacy setup, and unfinished integrations. |
+| [VPpexis/plant-shop-firmware](https://github.com/VPpexis/plant-shop-firmware) | Eight archived ATmega328P, ESP8266/NodeMCU, and LCD experiment sketches recovered from Google Drive, with configuration templates and source-provenance notes. |
+
+The firmware repository keeps differently named and identically named-but-distinct Drive variants separate. Original credentials and private-key material were excluded, and the ESP8266 sketches use local configuration files with committed placeholder templates. The wireless module uses an ESP8266; the archive does not contain an ESP32 implementation.
+
+These repositories preserve development work rather than a verified release of every feature tested in the report. The app still includes temporary plant data and placeholder inventory views. The firmware variants have documented limitations and have not been compiled or tested on hardware during archival. The repository READMEs explain the setup and remaining work.
 
 ## Looking back
 
 The photos give this project a physical history: a layout on a screen, a populated board, and an enclosure with an LCD and four buttons. The final report connects those objects to the customer and seller apps, the inventory rules, and the tests of the full workflow.
 
 This design project gave me valuable hands-on experience in both hardware and software development. I learned a great deal about schematic design, PCB layout and fabrication, and testing, as well as how to bring the hardware and software together into a working system. Our report concluded that the design objectives were met in the documented tests. Looking back, the project represents both a completed team effort and an important part of my growth as a developer.
-
-![A personal photo with a powered prototype, recorded in Google Photos on April 29, 2022.](/assets/blog/plant-shop-design-project/2022-04-29-prototype-portrait.jpg)
-
-*A personal photo with a powered prototype, recorded in Google Photos on April 29, 2022.*
 
 ## Sources
 
