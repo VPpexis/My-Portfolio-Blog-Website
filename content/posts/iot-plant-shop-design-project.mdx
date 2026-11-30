@@ -121,9 +121,9 @@ Each button connects its named signal to `5V_IN` when pressed. A 22 kΩ resistor
 
 The main-board layout brings the controller and logic footprints, power connections, and NodeMCU footprint onto one board. Its signal names include the four shopping operations, serial TX/RX, and I²C SDA/SCL. In the conceptual framework, this board connects the physical inputs to the processing and communication hardware: the button operation must reach the controller, and the device must exchange information with the cloud through the ESP8266.
 
-![My final main-board PCB layout. This illustration shows top copper, top silkscreen, board outline, pads, and holes; it does not display the complete four-layer routing.](/assets/blog/plant-shop-design-project/plant-shop-main-pcb-layout.svg)
+![My final main-board PCB layout with all four copper layers overlaid in color: top in red, bottom in blue, Inner1 in cyan, and Inner2 in green. Top silkscreen is yellow, the board outline is magenta, and pads and holes are also shown.](/assets/blog/plant-shop-design-project/plant-shop-main-pcb-layout.svg)
 
-*My final main-board PCB layout. This illustration shows top copper, top silkscreen, board outline, pads, and holes; it does not display the complete four-layer routing.*
+*My final main-board PCB layout with all four copper layers overlaid in color: top in red, bottom in blue, Inner1 in cyan, and Inner2 in green. Top silkscreen is yellow, the board outline is magenta, and pads and holes are also shown.*
 
 The separate `button-module` places four push-button footprints in a two-by-two arrangement, with resistor footprints, mounting holes, and connections named View, Add, Remove, and Pay. Keeping the controls on their own board allows their physical position to follow the enclosure’s front panel while the main board holds the processing circuitry. This is the physical input stage of the conceptual framework: a customer selects an operation here before the controller applies the shopping rules.
 
