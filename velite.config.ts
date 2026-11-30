@@ -18,6 +18,7 @@ const posts = defineCollection({
         "Cloud Architecture",
         "Cybersecurity",
         "Frontend",
+        "IoT",
         "Tutorials",
         "AWS"
       ]),
