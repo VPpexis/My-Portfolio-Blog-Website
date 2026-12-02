@@ -1,0 +1,219 @@
+---
+title: "How I Split Exercise Sets into Reps Using Pose Data"
+slug: splitting-exercise-reps-from-pose-data
+description: "Follow one biceps curl from a moving skeleton to a training clip using an FFT, Butterworth smoothing, and peak detection."
+date: 2026-12-02
+tags: ["Computer Vision", "Action Recognition", "Signal Processing", "Python"]
+category: "Tutorials"
+isDraft: false
+---
+
+A workout label can tell me a set contains ten curls. To train my exercise-recognition model, I also needed to know which frames belonged to each curl. In this example, **one arm lifting and lowering counts as one rep**. A right-arm curl followed by a left-arm curl counts as two.
+
+<figure>
+  <img
+    src="/assets/blog/splitting-exercise-reps-from-pose-data/alternating-curls-30fps.gif"
+    alt="Animated pose and wrist traces. Each arm lift adds a bump to the combined curve, with frames 133–168 highlighted."
+    width={1120}
+    height={556}
+    decoding="async"
+  />
+  <figcaption>Watch the blue left wrist in the shaded interval. As the wrist rises, the purple combined curve rises with it. The cursor shows where the pose sits on both graphs.</figcaption>
+</figure>
+
+I started with an already labeled exercise set from MM-Fit. The dataset provides the start and end of the set and its total rep count. I used a curve built from two joints to propose cuts within the set. **The curve tells me where to cut. Each clip keeps the full pose at every frame** and inherits the exercise label for DD-Net training. [MM-Fit annotation protocol](https://vradu.uk/publications/UbiComp2020.pdf#page=8) · [DD-Net paper](https://arxiv.org/abs/1907.09658)
+
+## 1. Turn the moving pose into one curve
+
+A pose frame is a stick figure stored as coordinates. This recording tracks 18 points, including the wrists, shoulders, and knees. For curls, I add the vertical positions of the two wrists. Both arms can then leave a bump on the same curve. MM-Fit’s original skeleton-counting baseline sometimes grouped alternating curls in pairs, which is one reason it helps to follow both wrists. [MM-Fit’s alternating curl example](https://vradu.uk/publications/UbiComp2020.pdf#page=18)
+
+Follow the highlighted left-arm curl from frame 133 to frame 168. It starts with the wrist down, reaches the top at about frame 150, then returns to the lowered position. The timeline figures all use wrist height, so a lift moves the curve up.
+
+<figure>
+  <img
+    src="/assets/blog/splitting-exercise-reps-from-pose-data/one-curl-start-lift-return.png"
+    alt="Three poses from one left-arm curl. The wrist is down at frame 133, raised at 150, and down again at 168."
+    width={1120}
+    height={420}
+    decoding="async"
+    loading="lazy"
+  />
+  <figcaption>Three poses show the same left-arm curl highlighted in the animation. Frame numbers are positions within the set, starting at zero.</figcaption>
+</figure>
+
+## 2. Find the rhythm with the FFT
+
+A joint estimate can wobble even when the person holds still. To bring out the repeating motion, I use the **fast Fourier transform (FFT)** to see which rhythms are strongest across the set. Think of it as finding the main tempo. Here the strongest band is **0.74–0.82 Hz**, or roughly one curl every **1.2–1.4 seconds**.
+
+<figure>
+  <img
+    src="/assets/blog/splitting-exercise-reps-from-pose-data/curl-frequency-spectrum.png"
+    alt="Frequency spectrum with the two strongest bars at 0.74 and 0.82 hertz."
+    width={1512}
+    height={630}
+    decoding="async"
+    loading="lazy"
+  />
+  <figcaption>The tallest bars show the dominant cadence. The frequency axis uses 30 pose samples per second, with one sample for each consecutive source frame.</figcaption>
+</figure>
+
+The spectrum summarizes the pace across the recording. To place a cut, I need the timeline again. I rebuild the curve from its strongest repeating components, then smooth the faster fluctuations that remain. [NumPy FFT reference](https://numpy.org/doc/stable/reference/routines.fft.html)
+
+## 3. Smooth the remaining wiggles
+
+The rebuilt curve already looks smoother. A **Butterworth low-pass filter** reduces some of the remaining fast changes while keeping the slower rise and fall of the curl. I run it forward and backward so the filtering adds no phase delay. The shape can still change, especially near the ends of the set. [SciPy’s forward-backward filter](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html)
+
+<figure>
+  <img
+    src="/assets/blog/splitting-exercise-reps-from-pose-data/curl-smoothing-stages.png"
+    alt="Raw, FFT-reconstructed, and Butterworth-smoothed wrist-height curves, with a close-up of the same left-arm curl."
+    width={1540}
+    height={658}
+    decoding="async"
+    loading="lazy"
+  />
+  <figcaption>Compare the three curves around the highlighted lift. The reconstructed and smoothed curves round off small changes on the rising edge and retain the broad rise and return.</figcaption>
+</figure>
+
+## 4. Cut between two returns to the lowered position
+
+The highlighted curl is bounded by two purple dots. Each dot marks a point where the wrists return toward the lowered position. I take the original poses from the first cut up to the next one. In the example, that gives a 35-frame clip starting at frame 133.
+
+<figure>
+  <img
+    src="/assets/blog/splitting-exercise-reps-from-pose-data/curl-candidate-boundaries.png"
+    alt="Nine dots bound eight numbered clips on the smoothed curve. Two amber intervals at the ends show missed curls."
+    width={1512}
+    height={672}
+    decoding="async"
+    loading="lazy"
+  />
+  <figcaption>The numbered spans are the eight candidate clips. The purple span is the curl from Step 1. The amber spans contain the first and last curls, which the interior-cut rule leaves out.</figcaption>
+</figure>
+
+<figure>
+  <img
+    src="/assets/blog/splitting-exercise-reps-from-pose-data/candidate-clip-boundaries.gif"
+    alt="Animated pose and smoothed wrist-height curve. Shaded clips appear as the cursor passes the detected cut points."
+    width={1120}
+    height={556}
+    decoding="async"
+    loading="lazy"
+  />
+  <figcaption>Follow the cursor through the purple span. The counter advances when the cursor reaches the next boundary. Both animations use the same frame numbers and wrist-height direction.</figcaption>
+</figure>
+
+**This set is labeled as ten curls. The slicer returned eight.** The pose playback shows a lift and return in each amber span. The first curl starts at the recording boundary, and the last returns at the far edge. SciPy’s peak detector compares neighboring samples, so the outermost frames cannot serve as detections. Requiring two interior cut points leaves both edge reps out. [SciPy peak detection](https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.find_peaks.html)
+
+## What the clips were used for
+
+The archived thesis dataset contains **5,503 candidate clips across ten exercises**. Each retained clip became a labeled full-pose example for exercise recognition. In the worked set, checking the playback against the label exposed two missed edge reps. The archived total counts the clips produced by the thesis pipeline. Measuring boundary accuracy across exercises would require hand-marked rep boundaries.
+
+<details>
+<summary>Exercise rules from the thesis notebook</summary>
+
+- **Biceps curls** used the sum of the two wrist Y coordinates.
+- **Dumbbell rows, shoulder presses, lateral raises, triceps extensions, and jumping jacks** used the mean wrist Y coordinate.
+- **Lunges, push-ups, sit-ups, and squats** used the mean shoulder Y coordinate, with cuts proposed from valleys in image Y.
+
+For the same two points, the sum and mean have the same shape. The mean has half the amplitude, which affects a fixed prominence threshold. The historical notebook used exercise-specific processing and different rules for the edges of a set. The Python below is the worked example shown in the figures.
+
+</details>
+
+## Reproduce the example in Python
+
+Download and extract MM-Fit. Install NumPy and SciPy with `python -m pip install numpy scipy`, then run both code blocks in order from the folder containing `mm-fit`. Use the released 2D pose file for workout `w12`, `w12_pose_2d.npy`. The matching row in `w12_labels.csv` lists `70103,70467,10,bicep_curls`. The inclusive range contains 365 consecutive frames at **30 samples per second**. The plotted frame numbers are offsets from frame 70103. [MM-Fit download and camera specifications](https://mmfit.github.io/) · [Official loading notebook](https://github.com/KDMStromback/mm-fit/blob/master/EDA.ipynb)
+
+The code works in image Y, which increases down the image. A low wrist is therefore an image-Y peak and a wrist-height valley in the figures. The FFT stage removes the average, ranks the one-sided bins by power, and retains bins until they account for at least 90% of the centered signal energy. The fourth-order Butterworth stage uses a 5 Hz cutoff. Peak prominence must be at least 10 coordinate units and peak width at least five frames, measured at half prominence. Each clip must span at least 20 frames. These settings depend on the coordinate scale and sample rate.
+
+```python
+import numpy as np
+from scipy.signal import butter, find_peaks, sosfiltfilt
+
+
+def filter_signal(signal, *, fs, cutoff=5.0, order=4, energy=0.9):
+    """Smooth a motion signal sampled at fs frames per second."""
+    signal = np.asarray(signal, dtype=float)
+    if signal.ndim != 1 or not np.isfinite(signal).all():
+        raise ValueError("Expected one finite number per frame.")
+    if not 0 < energy <= 1:
+        raise ValueError("Energy must be greater than 0 and at most 1.")
+    sos = butter(order, cutoff, btype="lowpass", fs=fs, output="sos")
+    if len(signal) < 3:
+        return signal.copy()
+
+    # Remove the average so static hand position does not dominate.
+    average = signal.mean()
+    spectrum = np.fft.rfft(signal - average)
+    spectrum[0] = 0
+    power = np.abs(spectrum) ** 2
+
+    # Count the mirrored frequencies that rfft leaves implicit.
+    power[1:] *= 2
+    if len(signal) % 2 == 0:
+        power[-1] /= 2  # The Nyquist bin has no separate mirror.
+
+    strongest = np.argsort(-power, kind="stable")
+    cumulative = np.cumsum(power[strongest])
+    target = energy * cumulative[-1]
+    count = np.searchsorted(cumulative, target) + 1
+
+    kept = np.zeros_like(spectrum)
+    kept[strongest[:count]] = spectrum[strongest[:count]]
+    denoised = np.fft.irfft(kept, n=len(signal)) + average
+
+    # Use shorter padding when the recording is too short for the default.
+    padlen = min(3 * (order + 1), len(signal) - 2)
+    return sosfiltfilt(sos, denoised, padlen=padlen)
+
+
+def rep_boundaries(signal, *, invert=False):
+    """Find interior peaks, or valleys when invert is true."""
+    search_signal = -signal if invert else signal
+    cuts, _ = find_peaks(search_signal, prominence=10, width=5)
+    return cuts
+
+
+def slice_reps(action, signal, *, min_frames=20, invert=False):
+    """Return pose clips bounded by two detected peaks or valleys."""
+    signal = np.asarray(signal, dtype=float)
+    if signal.shape != (len(action),) or not np.isfinite(signal).all():
+        raise ValueError("Expected one finite signal value per pose frame.")
+
+    cuts = rep_boundaries(signal, invert=invert)
+    return [
+        action[start:stop]
+        for start, stop in zip(cuts[:-1], cuts[1:])
+        if stop - start >= min_frames
+    ]
+```
+
+MM-Fit’s OpenPose order puts the wrists at indices 4 and 7. This example expects consecutive poses with finite coordinates. Each slice includes its starting boundary and stops just before the next boundary.
+
+```python
+from pathlib import Path
+
+workout = Path("mm-fit") / "w12"
+pose = np.load(workout / "w12_pose_2d.npy")
+frame_ids = pose[0, :, 0].astype(int)
+in_set = (frame_ids >= 70103) & (frame_ids <= 70467)
+source_frames = frame_ids[in_set]
+
+# Remove the frame-ID column and put frames first: (frames, joints, xy).
+action = pose[:, in_set, 1:].transpose(1, 2, 0)
+assert action.shape == (365, 18, 2)
+assert np.all(np.diff(source_frames) == 1)
+
+wrist_y = action[:, [4, 7], 1].sum(axis=1)
+smoothed = filter_signal(wrist_y, fs=30.0)
+cuts = rep_boundaries(smoothed)
+clips = slice_reps(action, smoothed)
+
+print(cuts.tolist())
+# [36, 66, 98, 133, 168, 206, 245, 284, 327]
+
+print([len(clip) for clip in clips])
+# [30, 32, 35, 35, 38, 39, 39, 43]
+```
+
+On this one set, raw peak picking, Butterworth alone, and the combined pipeline each returned eight clips. Some cuts moved by a few frames. For a training clip, the phase of the motion at the cut matters even when the total stays the same.
