@@ -253,3 +253,7 @@ For the stretches, one hold on either side counts as one rep. In the first compl
 The tool exports a silent review video with the skeleton and a synchronized graph, a CSV of cut timestamps, and one video per complete rep. These counts describe the recordings I checked. A separate set of hand-labeled videos would be needed to measure how well the boundaries generalize to other people and camera angles.
 
 [Browse the code and run it on your own footage](https://github.com/VPpexis/pose-rep-segmentation).
+
+## What I learned
+
+I now judge a cut by watching the clip on its own. Can I see a full rep from start to finish? That question matters most at the edges of the recording, where part of a movement can fall outside the clip. For a new exercise, I watch a few reps first, pick a joint measurement that makes the transitions visible, and use the filtered curve to propose cuts. Watching those cuts back helps me decide whether the clips contain the movement I want the model to learn.
