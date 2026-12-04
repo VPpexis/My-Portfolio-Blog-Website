@@ -217,3 +217,20 @@ print([len(clip) for clip in clips])
 ```
 
 On this one set, raw peak picking, Butterworth alone, and the combined pipeline each returned eight clips. Some cuts moved by a few frames. For a training clip, the phase of the motion at the cut matters even when the total stays the same.
+
+## Applying the method to phone video
+
+I started the curl example with poses that MM-Fit had already extracted. For a follow-up, I built a Python command-line tool that starts with a phone recording. It uses FFmpeg to give the video a steady 30 frames per second and runs MediaPipe Pose Landmarker locally to track 33 landmarks. The resulting coordinates give the video, graphs, and clips a shared timeline.
+
+The same FFT reconstruction and Butterworth filter help bring out the movement in each recording. What changes is the signal fed into the filter, and what counts as a return to the starting position.
+
+- **Jumping jacks.** I tracked how high the wrists rose relative to the shoulders and used ankle spread to confirm that the legs opened. The tool exported **14 complete reps** and marked one opening movement as partial.
+- **Overhead side bends.** The difference in height between the wrists showed which arm was overhead. The tool exported **11 complete reps** and marked one opening bend as partial.
+- **Cross-body shoulder stretches.** The shoulders appeared closer together horizontally as the torso turned into each stretch. That signal gave **13 complete holds**.
+- **Overhead triceps stretches.** The midpoint between the elbows shifted sideways. I used that shift to find **eight complete holds** and favored a wider elbow position when locating each release.
+
+For the stretches, one hold on either side counts as one rep. In the first complete side bend, the wrists were nearly level at 1.87 seconds, the left wrist was overhead at 2.80 seconds, and the wrists came close again at 3.77 seconds. Those two transitions produced a **57-frame clip**. I also plotted both shoulders for the standing quad stretch to inspect the motion.
+
+The tool exports a silent review video with the skeleton and a synchronized graph, a CSV of cut timestamps, and one video per complete rep. These counts describe the recordings I checked. A separate set of hand-labeled videos would be needed to measure how well the boundaries generalize to other people and camera angles.
+
+[Browse the code and run it on your own footage](https://github.com/VPpexis/pose-rep-segmentation).
