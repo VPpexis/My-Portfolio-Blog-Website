@@ -256,4 +256,4 @@ The tool exports a silent review video with the skeleton and a synchronized grap
 
 ## What I learned
 
-I now judge a cut by watching the clip on its own. Can I see a full rep from start to finish? That question matters most at the edges of the recording, where part of a movement can fall outside the clip. For a new exercise, I watch a few reps first, pick a joint measurement that makes the transitions visible, and use the filtered curve to propose cuts. Watching those cuts back helps me decide whether the clips contain the movement I want the model to learn.
+Working with the FFT and a Butterworth filter changed how I think about movement. When I track a joint frame by frame, I can represent an exercise as a time series. The FFT helps reveal its rhythm, and smoothing makes it easier to find the transitions between repetitions. That’s especially useful for larger datasets, where cutting every recording by hand takes time. I can use the algorithm to propose clips and check their boundaries before using them to train an action-recognition model.
