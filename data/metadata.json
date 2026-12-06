@@ -82,6 +82,12 @@
     ],
     "publications": [
         {
+            "title": "Skeletal Action Recognition Based Exercise System Using YOLOv7-Pose and Double-Feature Double-Motion Network (DD-Net)",
+            "venue": "2026 IEEE 14th Region 10 Humanitarian Technology Conference (R10-HTC)",
+            "year": 2026,
+            "doi": "https://doi.org/10.1109/R10-HTC69656.2026.11814116"
+        },
+        {
             "title": "Digitization Process for the Conservation of the Filipino Traditional Terno Dress",
             "venue": "2022 IEEE 14th International Conference on Humanoid, Nanotechnology, Information Technology, Communication and Control, Environment, and Management (HNICEM)",
             "year": 2022,
