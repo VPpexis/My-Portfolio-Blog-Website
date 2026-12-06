@@ -107,7 +107,11 @@ The highlighted curl is bounded by two purple dots. Each dot marks a point where
 
 ## What the clips were used for
 
-The archived thesis dataset contains **5,503 candidate clips across ten exercises**. Each retained clip became a labeled full-pose example for exercise recognition. In the worked set, checking the playback against the label exposed two missed edge reps. The archived total counts the clips produced by the thesis pipeline. Measuring boundary accuracy across exercises would require hand-marked rep boundaries.
+Before training DD-Net to recognize exercises, I used the process above to split labeled MM-Fit sets into individual repetitions. The filtered signal helped me find where to cut. Each retained clip kept the original poses and inherited the exercise label from its set. That gave the model training examples of individual movements, like one biceps curl.
+
+I used this data preparation step in the study I co-authored with Jocelyn F. Villaverde, published in the proceedings of the 2026 IEEE Region 10 Humanitarian Technology Conference (R10-HTC). [Skeletal Action Recognition Based Exercise System Using YOLOv7-Pose and Double-Feature Double-Motion Network (DD-Net)](https://ieeexplore.ieee.org/document/11814116)
+
+The archived thesis dataset contains **5,503 candidate clips across ten exercises**. In the worked set, checking the playback against the label exposed two missed edge reps. Measuring boundary accuracy across exercises would require hand-marked rep boundaries.
 
 <details>
 <summary>Exercise rules from the thesis notebook</summary>
