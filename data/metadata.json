@@ -11,6 +11,23 @@
     },
     "projects": [
         {
+            "title": "Heat Brief PHX",
+            "description": "A planner-facing heat decision brief for Central Phoenix, Arizona — three years of 100 m tile data mapped across 5,135 tiles with site comparisons, KMeans Heat Zones, and a printable PDF.",
+            "tags": ["Next.js", "Python", "MapLibre", "Data Visualization", "Personal"],
+            "category": "Personal",
+            "type": "Full Stack",
+            "link": "https://heat-brief-phx.vercel.app",
+            "github": "https://github.com/VPpexis/heat-brief-phx",
+            "image": "/assets/heat-brief-phx.png",
+            "featured": false,
+            "role": "Full-Stack Developer",
+            "duration": "2026",
+            "technologies": ["Next.js", "TypeScript", "Python", "MapLibre GL JS", "scikit-learn", "Vercel"],
+            "challenges": "Turning paid, rate-limited heat API data into a reproducible brief across three years — 5,135 tiles per date, plus site-level environmental parameters and satellite land-cover data.",
+            "solutions": "Built a cache-first Python pipeline keyed by endpoint and body (re-runs make zero paid calls), scored each Study Date independently, and exported a self-contained JSON bundle for a static Next.js + MapLibre frontend.",
+            "results": "Live static site with a three-year date selector, four switchable map layers, Site comparisons, KMeans Heat Zones, a printable two-page PDF brief, and a downloadable JSON bundle — with no API key exposed to the browser."
+        },
+        {
             "title": "Project CovidRecon",
             "description": "A PyQt5 and Tweepy-based desktop application that tracks and visualizes COVID-19 case statuses across the National Capital Region in the Philippines.",
             "tags": ["Python", "Data Science", "PyQt5", "Personal"],
