@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" fill="none">
+<g id="projects-lower">
+<path fill="#10171c" d="M100 170 249 106 399 170V186L249 251 100 186Z"/><path d="M100 170 249 234 399 170M249 234V251" stroke="#e4eef5" stroke-width="1"/><path d="M115 181.0v7" stroke="#e4eef5" stroke-width="3"/>
+<path d="M127 186.16v7" stroke="#e4eef5" stroke-width="3"/>
+<path d="M139 191.32v7" stroke="#e4eef5" stroke-width="3"/>
+<path d="M151 196.48v7" stroke="#e4eef5" stroke-width="3"/>
+<path d="M163 201.64v7" stroke="#e4eef5" stroke-width="3"/>
+<path d="M175 206.8v7" stroke="#e4eef5" stroke-width="3"/>
+<path d="M187 211.96v7" stroke="#e4eef5" stroke-width="3"/>
+<path d="M199 217.12v7" stroke="#e4eef5" stroke-width="3"/>
+</g>
+</svg>

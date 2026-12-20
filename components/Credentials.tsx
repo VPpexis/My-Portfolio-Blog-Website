@@ -56,7 +56,7 @@ export function Credentials() {
 
   return (
     <Section id="credentials" variant="muted">
-      <Container size="small">
+      <Container>
         <SectionHeader
           eyebrow="Credentials"
           title="Certifications & Publications"

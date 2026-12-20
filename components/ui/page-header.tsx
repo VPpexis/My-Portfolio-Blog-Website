@@ -1,6 +1,11 @@
+import { PageArt, type Artwork } from "@/components/PageArt"
 import { cn } from "@/lib/utils"
 
-interface PageHeaderProps extends Omit<React.ComponentProps<"header">, "title"> {
+interface PageHeaderProps extends Omit<
+  React.ComponentProps<"header">,
+  "title"
+> {
+  artwork: Artwork
   eyebrow?: string
   title: React.ReactNode
   description?: React.ReactNode
@@ -9,18 +14,19 @@ interface PageHeaderProps extends Omit<React.ComponentProps<"header">, "title"> 
 
 export function PageHeader({
   className,
+  artwork,
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   ...props
 }: PageHeaderProps) {
   return (
     <header
       className={cn(
-        "mb-12 md:mb-16",
+        "page-title mb-12 md:mb-16",
         align === "center" && "text-center",
-        className
+        className,
       )}
       {...props}
     >
@@ -36,12 +42,13 @@ export function PageHeader({
         <p
           className={cn(
             "mt-4 text-lg text-muted-foreground max-w-2xl text-balance",
-            align === "center" && "mx-auto"
+            align === "center" && "mx-auto",
           )}
         >
           {description}
         </p>
       )}
+      <PageArt name={artwork} />
     </header>
   )
 }

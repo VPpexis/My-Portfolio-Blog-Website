@@ -35,6 +35,7 @@ export default function ContactPage() {
     <Section>
       <Container>
         <PageHeader
+          artwork="contact"
           eyebrow="Get In Touch"
           title={
             <>
@@ -45,7 +46,7 @@ export default function ContactPage() {
           description="Whether you have a project idea, a question, or just want to say hi — my inbox is always open."
         />
 
-        <div className="grid lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
           {/* Left — contact cards */}
           <div className="lg:col-span-2 space-y-4">
             {contactMethods.map((method) => {

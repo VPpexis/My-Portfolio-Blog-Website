@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" fill="none">
+<g id="blog-guides">
+<path d="M68 38H462M19 205H432M345 5V254M108 16V240" stroke="#8399aa" stroke-width="1"/><path d="M96 38h24M108 26v24" stroke="#10171c" stroke-width="1"/><circle cx="108" cy="38" r="2" fill="#10171c"/><text x="19" y="196" font-family="monospace" font-size="11" fill="#10171c">02 / TXT</text><circle cx="407" cy="67" r="2" fill="#10171c"/>
+<circle cx="421" cy="67" r="2" fill="#10171c"/>
+<circle cx="435" cy="67" r="2" fill="#10171c"/>
+<circle cx="449" cy="67" r="2" fill="#10171c"/>
+<circle cx="407" cy="81" r="2" fill="#10171c"/>
+<circle cx="421" cy="81" r="2" fill="#10171c"/>
+<circle cx="435" cy="81" r="2" fill="#10171c"/>
+<circle cx="449" cy="81" r="2" fill="#10171c"/>
+</g>
+</svg>

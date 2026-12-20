@@ -3,17 +3,13 @@
 import { useState, useMemo } from "react"
 import { FolderGit } from "lucide-react"
 import { SiGithub } from "react-icons/si"
-import { Badge } from "@/components/ui/badge"
+
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/empty-state"
 import { ProjectCard, type Project } from "@/components/ui/project-card"
 import siteData from "@/data/metadata.json"
 
-const filters = [
-  "All",
-  "Personal",
-  "Professional",
-]
+const filters = ["All", "Personal", "Professional"]
 
 function normalizeFilter(filter: string): string {
   return filter.toLowerCase().replace(/\s+/g, "")
@@ -25,11 +21,18 @@ function getProjects(): Project[] {
     description: p.description,
     tags: p.tags,
     link: p.link,
-    github: "github" in p && typeof p.github === "string" ? p.github : undefined,
-    image: "image" in p && typeof p.image === "string" && p.image.length > 0 ? p.image : undefined,
+    github:
+      "github" in p && typeof p.github === "string" ? p.github : undefined,
+    image:
+      "image" in p && typeof p.image === "string" && p.image.length > 0
+        ? p.image
+        : undefined,
     featured: "featured" in p && p.featured === true,
     role: "role" in p && typeof p.role === "string" ? p.role : undefined,
-    duration: "duration" in p && typeof p.duration === "string" ? p.duration : undefined,
+    duration:
+      "duration" in p && typeof p.duration === "string"
+        ? p.duration
+        : undefined,
     technologies:
       "technologies" in p && Array.isArray(p.technologies)
         ? p.technologies
@@ -39,8 +42,11 @@ function getProjects(): Project[] {
         ? p.challenges
         : undefined,
     solutions:
-      "solutions" in p && typeof p.solutions === "string" ? p.solutions : undefined,
-    results: "results" in p && typeof p.results === "string" ? p.results : undefined,
+      "solutions" in p && typeof p.solutions === "string"
+        ? p.solutions
+        : undefined,
+    results:
+      "results" in p && typeof p.results === "string" ? p.results : undefined,
   }))
 }
 
@@ -57,7 +63,10 @@ function matchesFilter(project: Project, filter: string): boolean {
       ? normalizeFilter(project.type)
       : ""
 
-  if (normalizedCategory === normalizedFilter || normalizedType === normalizedFilter)
+  if (
+    normalizedCategory === normalizedFilter ||
+    normalizedType === normalizedFilter
+  )
     return true
 
   // Map generic filters to tags/categories
@@ -80,7 +89,7 @@ function matchesFilter(project: Project, filter: string): boolean {
   ]
 
   return mappedTerms.some((term) =>
-    searchSpace.some((space) => space.includes(term))
+    searchSpace.some((space) => space.includes(term)),
   )
 }
 
@@ -90,43 +99,20 @@ export function ProjectsGrid() {
 
   const filtered = useMemo(
     () => projects.filter((p) => matchesFilter(p, activeFilter)),
-    [projects, activeFilter]
+    [projects, activeFilter],
   )
-
-  const featuredCount = projects.filter((p) => p.featured).length
 
   return (
     <>
-      {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-12">
-        <div className="rounded-xl border bg-card p-4 text-center">
-          <p className="text-2xl font-bold">{projects.length}</p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">
-            Projects
-          </p>
-        </div>
-        <div className="rounded-xl border bg-card p-4 text-center">
-          <p className="text-2xl font-bold">{featuredCount}</p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">
-            Featured
-          </p>
-        </div>
-        <div className="rounded-xl border bg-card p-4 text-center col-span-2 sm:col-span-1">
-          <p className="text-2xl font-bold">{filters.length - 1}</p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">
-            Categories
-          </p>
-        </div>
-      </div>
-
       {/* Filters */}
       <div
-        className="flex flex-wrap justify-center gap-2 mb-10"
+        className="flex flex-wrap justify-start gap-2 mb-10"
         role="group"
         aria-label="Filter projects by category"
       >
         {filters.map((filter) => (
-          <Badge
+          <Button
+            type="button"
             key={filter}
             variant={activeFilter === filter ? "default" : "outline"}
             className="cursor-pointer h-9 px-4 text-xs font-medium transition-all"
@@ -134,13 +120,13 @@ export function ProjectsGrid() {
             aria-pressed={activeFilter === filter}
           >
             {filter}
-          </Badge>
+          </Button>
         ))}
       </div>
 
       {/* Project grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
           {filtered.map((project) => (
             <ProjectCard key={project.link} project={project} detailed />
           ))}

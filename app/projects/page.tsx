@@ -16,6 +16,7 @@ export default function ProjectsPage() {
     <Section>
       <Container>
         <PageHeader
+          artwork="projects"
           eyebrow="Projects"
           title="Selected Work"
           description="A collection of projects that demonstrate my approach to building scalable, performant, and user-focused software."

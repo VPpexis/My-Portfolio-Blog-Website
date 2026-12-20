@@ -14,7 +14,7 @@ export function Container({
       className={cn(
         "mx-auto w-full px-4 sm:px-6 lg:px-8",
         size === "small" && "max-w-3xl",
-        size === "default" && "max-w-6xl",
+        size === "default" && "max-w-[1440px]",
         size === "wide" && "max-w-7xl",
         className
       )}

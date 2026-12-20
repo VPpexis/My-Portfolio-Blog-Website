@@ -28,8 +28,8 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <FeaturedBlog />
       <Projects />
+      <FeaturedBlog />
       <Skills />
       <Credentials />
       <Contact />
