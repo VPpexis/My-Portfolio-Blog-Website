@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" fill="none">
+<g id="projects-lattice">
+<path fill="#79a4c7" d="M100 129 249 65 399 129 249 193Z"/><g transform="matrix(.9375 .4 -.9375 .4 249 65)">
+<path d="M0 0V160M0 0H160" stroke="#e4eef5" stroke-width="1"/>
+<path d="M20 0V160M0 20H160" stroke="#e4eef5" stroke-width="1"/>
+<path d="M40 0V160M0 40H160" stroke="#e4eef5" stroke-width="1"/>
+<path d="M60 0V160M0 60H160" stroke="#e4eef5" stroke-width="1"/>
+<path d="M80 0V160M0 80H160" stroke="#e4eef5" stroke-width="1"/>
+<path d="M100 0V160M0 100H160" stroke="#e4eef5" stroke-width="1"/>
+<path d="M120 0V160M0 120H160" stroke="#e4eef5" stroke-width="1"/>
+<path d="M140 0V160M0 140H160" stroke="#e4eef5" stroke-width="1"/>
+<path d="M160 0V160M0 160H160" stroke="#e4eef5" stroke-width="1"/>
+</g>
+</g>
+</svg>

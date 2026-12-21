@@ -1,0 +1,13 @@
+:HL["/My-Portfolio-Blog-Website/_next/static/css/6bcaaaf9c77af913.css","style"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/Figure_1.drawio.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%201.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%202.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%203.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%204.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%205.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%206.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%207.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%208.png","image"]
+:HL["/My-Portfolio-Blog-Website/assets/blog_assets/blog_4/image%209.png","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":20,"slots":{"children":{"name":"blog","param":null,"prefetchHints":0,"slots":{"children":{"name":"slug","param":{"type":"d","key":"aws-s3-homelab-part-2","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"8qDLT0xyHrotdHcxRWaLe"}

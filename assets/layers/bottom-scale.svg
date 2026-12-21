@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="209 914 311 24" width="311" height="24">
+<g id="bottom-scale" inkscape:groupmode="layer" inkscape:label="bottom-scale">
+<path fill="none" d="M213 930V935H516V930M289 930V935M364 930V935M440 930V935" stroke="#101316" stroke-width="1"/><text x="211" y="926" font-size="8" font-family="Arial, sans-serif" font-weight="500" fill="#090a0b">0</text>
+<text x="285" y="926" font-size="8" font-family="Arial, sans-serif" font-weight="500" fill="#090a0b">25</text>
+<text x="359" y="926" font-size="8" font-family="Arial, sans-serif" font-weight="500" fill="#090a0b">50</text>
+<text x="433" y="926" font-size="8" font-family="Arial, sans-serif" font-weight="500" fill="#090a0b">75</text>
+<text x="507" y="926" font-size="8" font-family="Arial, sans-serif" font-weight="500" fill="#090a0b">100</text>
+</g>
+</svg>
