@@ -43,6 +43,7 @@ export default function BlogPage() {
     <Section>
       <Container>
         <PageHeader
+          artwork="blog"
           eyebrow="Blog"
           title={
             <>
@@ -53,7 +54,7 @@ export default function BlogPage() {
         />
 
         {featuredPosts.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 md:mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 md:mb-12">
             {featuredPosts.map((post) => (
               <FeaturedPost key={post.slug} post={post} />
             ))}

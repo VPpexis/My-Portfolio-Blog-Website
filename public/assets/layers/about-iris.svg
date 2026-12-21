@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" fill="none">
+<g id="about-iris">
+<g transform="rotate(0 246 130)">
+<path fill="#314350" d="M246 35A95 95 0 0 1 311 61L245 94 204 117Z"/>
+</g>
+<g transform="rotate(45 246 130)">
+<path fill="#10171c" d="M246 35A95 95 0 0 1 311 61L245 94 204 117Z"/>
+</g>
+<g transform="rotate(90 246 130)">
+<path fill="#314350" d="M246 35A95 95 0 0 1 311 61L245 94 204 117Z"/>
+</g>
+<g transform="rotate(135 246 130)">
+<path fill="#10171c" d="M246 35A95 95 0 0 1 311 61L245 94 204 117Z"/>
+</g>
+<g transform="rotate(180 246 130)">
+<path fill="#314350" d="M246 35A95 95 0 0 1 311 61L245 94 204 117Z"/>
+</g>
+<g transform="rotate(225 246 130)">
+<path fill="#10171c" d="M246 35A95 95 0 0 1 311 61L245 94 204 117Z"/>
+</g>
+<g transform="rotate(270 246 130)">
+<path fill="#314350" d="M246 35A95 95 0 0 1 311 61L245 94 204 117Z"/>
+</g>
+<g transform="rotate(315 246 130)">
+<path fill="#10171c" d="M246 35A95 95 0 0 1 311 61L245 94 204 117Z"/>
+</g>
+</g>
+</svg>

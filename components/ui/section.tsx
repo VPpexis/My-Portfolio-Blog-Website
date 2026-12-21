@@ -12,7 +12,7 @@ export function Section({
   return (
     <section
       className={cn(
-        "py-16 md:py-24 lg:py-32",
+        "chapter-section py-12 md:py-16",
         variant === "muted" && "bg-muted/30",
         variant === "border" && "border-t",
         className

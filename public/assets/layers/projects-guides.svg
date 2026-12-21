@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" fill="none">
+<g id="projects-guides">
+<path d="M40 228 400 48M125 15 459 182M122 119V248M382 6V208M252 0V260M34 71H447" stroke="#7b94a8" stroke-width="0.8"/><text x="29" y="61" font-family="monospace" font-size="11" fill="#10171c">01 / XYZ</text><path d="M370 71h24M382 59v24" stroke="#10171c" stroke-width="1"/><circle cx="382" cy="71" r="2" fill="#10171c"/><path d="M110 187h24M122 175v24" stroke="#10171c" stroke-width="1"/><circle cx="122" cy="187" r="2" fill="#10171c"/><path d="M400 218v14" stroke="#10171c" stroke-width="1"/>
+<path d="M405 218v6" stroke="#10171c" stroke-width="1"/>
+<path d="M410 218v6" stroke="#10171c" stroke-width="1"/>
+<path d="M415 218v6" stroke="#10171c" stroke-width="1"/>
+<path d="M420 218v6" stroke="#10171c" stroke-width="1"/>
+<path d="M425 218v14" stroke="#10171c" stroke-width="1"/>
+<path d="M430 218v6" stroke="#10171c" stroke-width="1"/>
+<path d="M435 218v6" stroke="#10171c" stroke-width="1"/>
+<path d="M440 218v6" stroke="#10171c" stroke-width="1"/>
+<path d="M445 218v6" stroke="#10171c" stroke-width="1"/>
+<path d="M450 218v14" stroke="#10171c" stroke-width="1"/>
+</g>
+</svg>

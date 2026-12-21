@@ -66,13 +66,14 @@ export default function AboutPage() {
     <>
       <Section>
         <Container>
+          <PageHeader
+            artwork="about"
+            align="left"
+            eyebrow="About Me"
+            title="Engineer by training, builder by habit."
+          />
           <div className="grid items-center gap-12 md:grid-cols-5">
             <div className="md:col-span-3 text-center md:text-left">
-              <PageHeader
-                align="left"
-                eyebrow="About Me"
-                title="Engineer by training, builder by habit."
-              />
               <p className="text-lg leading-relaxed text-muted-foreground">
                 I&apos;m <strong>{siteData.profile.name}</strong>, a{" "}
                 {siteData.profile.title.toLowerCase()} who cares just as much

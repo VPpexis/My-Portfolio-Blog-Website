@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" fill="none">
+<g id="blog-page">
+<path fill="#e4eef5" d="M194 24H338L378 64V227H194Z"/><path d="M194 24H338L378 64V227H194Z" stroke="#10171c" stroke-width="1"/><path fill="#10171c" d="M338 24 378 64H338Z"/><path d="M214 137h137" stroke="#10171c" stroke-width="2"/>
+<path d="M214 149h119" stroke="#10171c" stroke-width="2"/>
+<path d="M214 161h136" stroke="#10171c" stroke-width="2"/>
+<path d="M214 173h97" stroke="#10171c" stroke-width="2"/>
+<path d="M214 185h126" stroke="#10171c" stroke-width="2"/>
+<path d="M214 197h64" stroke="#10171c" stroke-width="2"/><path d="M194 83H168M377 169H422V226H451" stroke="#10171c" stroke-width="1"/><circle cx="451" cy="226" r="3" fill="#10171c"/>
+</g>
+</svg>

@@ -1,3 +1,4 @@
+import { PageArt } from "@/components/PageArt"
 import Link from "next/link"
 import { ArrowLeft, FileQuestion } from "lucide-react"
 import { ArticleCard } from "@/components/ArticleCard"
@@ -62,7 +63,7 @@ export default async function TagArchivePage({ params }: PageProps) {
           Back to all articles
         </Link>
 
-        <div className="mb-12 text-center">
+        <header className="page-title mb-12">
           <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-4">
             Tag
           </p>
@@ -73,7 +74,8 @@ export default async function TagArchivePage({ params }: PageProps) {
           <p className="mt-4 text-lg text-muted-foreground">
             {pluralize(filtered.length, "article")} tagged with &ldquo;{tag}&rdquo;
           </p>
-        </div>
+          <PageArt name="tags" />
+        </header>
 
         {filtered.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

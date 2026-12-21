@@ -15,7 +15,7 @@ export function Contact() {
           description="I'm always open to new opportunities, collaborations, or just a friendly chat. Reach out through any of the channels below."
         />
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center justify-start gap-3">
           {socialLinks.map(({ platform, label, href, external, icon: Icon }) => (
             <Button key={platform} variant="outline" size="lg" asChild>
               <Link

@@ -1,48 +1,65 @@
+import { PosterArt } from "./PosterArt"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { AnimatedGreeting } from "./AnimatedGreeting"
-import siteData from "@/data/metadata.json"
+import { ArrowUpRight, Scan } from "lucide-react"
+import {
+  SiGo,
+  SiPostgresql,
+  SiDocker,
+  SiTypescript,
+  SiLinux,
+} from "react-icons/si"
+import { FaAws } from "react-icons/fa"
+import { profile } from "@/data/metadata.json"
+
+const stack = [
+  [SiGo, "Go"],
+  [SiPostgresql, "PostgreSQL"],
+  [FaAws, "AWS"],
+  [SiDocker, "Docker"],
+  [SiTypescript, "TypeScript"],
+  [SiLinux, "Linux"],
+] as const
 
 export function Hero() {
+  const parts = profile.name.split(" ")
   return (
-    <section className="relative flex min-h-[60vh] flex-col items-center justify-center px-4 py-24 sm:px-6 lg:px-8 mb-12">
-      <div className="max-w-3xl text-center">
-        <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-4">
-          {siteData.profile.title}
-        </p>
-
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-balance">
-          <AnimatedGreeting />
-          <span className="block text-foreground">
-            I&apos;m {siteData.profile.name}
-          </span>
-        </h1>
-
-        <p className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-2xl mx-auto text-balance">
-          {siteData.profile.description}
-        </p>
-
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button asChild size="lg">
-            <Link href="/projects">
-              View Projects
-              <ArrowRight className="h-4 w-4" />
+    <>
+      <section className="intro frame">
+        <PosterArt />
+        <div className="identity">
+          <div className="role">
+            <i /> {profile.title}
+          </div>
+          <h1>
+            {parts.slice(0, -1).join(" ")} <br />
+            {parts.at(-1)}
+            <span>.</span>
+          </h1>
+          <p>
+            I build backend systems, REST APIs, and cloud infrastructure with
+            Go, PostgreSQL, and AWS.
+          </p>
+          <div className="actions">
+            <Link className="solid" href="/projects">
+              View projects <ArrowUpRight />
             </Link>
-          </Button>
-          <Button variant="outline" size="lg" asChild>
-            <Link href="/contact">Get In Touch</Link>
-          </Button>
-          <Button variant="ghost" size="lg" asChild>
             <Link href="/about">
-              Learn More
-              <span aria-hidden="true" className="ml-1">
-                →
-              </span>
+              About me <Scan size={19} />
             </Link>
-          </Button>
+          </div>
         </div>
+      </section>
+      <div className="stack frame">
+        <Link href="#skills">
+          <span>{"//"}</span> Tech stack
+        </Link>
+        {stack.map(([Icon, label]) => (
+          <div key={label}>
+            <Icon />
+            {label}
+          </div>
+        ))}
       </div>
-    </section>
+    </>
   )
 }

@@ -23,7 +23,7 @@ export function FeaturedBlog() {
               variant="ghost"
               size="sm"
               asChild
-              className="hidden sm:inline-flex"
+              className="inline-flex"
             >
               <Link href="/blog">
                 View all
@@ -33,7 +33,7 @@ export function FeaturedBlog() {
           }
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {featured.map((post) => (
             <FeaturedPost key={post.slug} post={post} />
           ))}

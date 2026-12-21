@@ -14,14 +14,14 @@ export function SectionHeader({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   action,
   ...props
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "mb-10 md:mb-12",
+        "chapter mb-10 md:mb-12",
         align === "center" && "text-center",
         className
       )}
@@ -29,7 +29,7 @@ export function SectionHeader({
     >
       <div
         className={cn(
-          "flex items-end gap-4",
+          "flex items-end justify-between gap-4",
           align === "center" && "justify-center"
         )}
       >

@@ -1,3 +1,4 @@
+import { ArticleArt } from "@/components/PageArt"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { MDXRemote } from "next-mdx-remote/rsc"
@@ -63,6 +64,7 @@ export default async function ArticlePage({ params }: PageProps) {
               <Badge variant="secondary" className="font-mono text-[10px]">
                 {post.category}
               </Badge>
+              <ArticleArt slug={post.slug} />
             </div>
 
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-balance mb-4">
