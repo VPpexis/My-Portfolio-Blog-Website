@@ -1,6 +1,9 @@
 import { cn } from "@/lib/utils"
 
-interface PageHeaderProps extends Omit<React.ComponentProps<"header">, "title"> {
+interface PageHeaderProps extends Omit<
+  React.ComponentProps<"header">,
+  "title"
+> {
   eyebrow?: string
   title: React.ReactNode
   description?: React.ReactNode
@@ -18,25 +21,21 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "mb-12 md:mb-16",
+        "mb-8 md:mb-10",
         align === "center" && "text-center",
-        className
+        className,
       )}
       {...props}
     >
-      {eyebrow && (
-        <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-4">
-          {eyebrow}
-        </p>
-      )}
+      {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl text-balance">
         {title}
       </h1>
       {description && (
         <p
           className={cn(
-            "mt-4 text-lg text-muted-foreground max-w-2xl text-balance",
-            align === "center" && "mx-auto"
+            "mt-3 text-base sm:text-lg text-muted-foreground max-w-2xl text-balance",
+            align === "center" && "mx-auto",
           )}
         >
           {description}

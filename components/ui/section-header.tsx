@@ -1,7 +1,9 @@
 import { cn } from "@/lib/utils"
 
-interface SectionHeaderProps
-  extends Omit<React.ComponentProps<"div">, "title"> {
+interface SectionHeaderProps extends Omit<
+  React.ComponentProps<"div">,
+  "title"
+> {
   eyebrow?: string
   title: React.ReactNode
   description?: React.ReactNode
@@ -14,32 +16,28 @@ export function SectionHeader({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   action,
   ...props
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "mb-10 md:mb-12",
+        "mb-6 sm:mb-8",
         align === "center" && "text-center",
-        className
+        className,
       )}
       {...props}
     >
       <div
         className={cn(
-          "flex items-end gap-4",
-          align === "center" && "justify-center"
+          "flex flex-wrap items-end justify-between gap-2",
+          align === "center" && "justify-center",
         )}
       >
         <div>
-          {eyebrow && (
-            <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-3">
-              {eyebrow}
-            </p>
-          )}
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl text-balance">
+          {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+          <h2 className="text-xl min-[360px]:text-2xl font-bold tracking-tight sm:text-4xl text-balance">
             {title}
           </h2>
         </div>
@@ -48,8 +46,8 @@ export function SectionHeader({
       {description && (
         <p
           className={cn(
-            "mt-4 text-muted-foreground max-w-2xl text-balance",
-            align === "center" && "mx-auto"
+            "mt-3 text-muted-foreground max-w-2xl text-pretty",
+            align === "center" && "mx-auto",
           )}
         >
           {description}

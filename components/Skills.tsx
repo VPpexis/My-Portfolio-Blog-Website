@@ -40,7 +40,7 @@ export function Skills() {
           description="Languages, frameworks, and platforms I use to design, build, and ship reliable software."
         />
 
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-4">
+        <div className="grid grid-cols-2 gap-3 min-[400px]:grid-cols-4 lg:grid-cols-8">
           {metadata.skills.map((skill) => {
             const Icon = resolveIcon(skill.icon)
 
@@ -48,7 +48,7 @@ export function Skills() {
               <div
                 key={skill.name}
                 className={cn(
-                  "group flex flex-col items-center gap-3 rounded-xl border bg-card p-4 text-card-foreground",
+                  "group flex flex-col items-center gap-3 rounded-xl border bg-card px-1 py-4 text-card-foreground",
                   "transition-all duration-200 hover:shadow-md hover:border-primary/30 hover:-translate-y-0.5"
                 )}
               >

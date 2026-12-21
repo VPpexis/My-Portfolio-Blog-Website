@@ -24,7 +24,7 @@ function CredentialRow({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
-      className="group flex items-center gap-4 rounded-xl border bg-card p-4 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30"
+      className="group flex items-center gap-3 sm:gap-4 rounded-xl border bg-card p-4 transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-primary/30"
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted group-hover:bg-primary/10 transition-colors duration-300">
         <Icon
@@ -37,7 +37,9 @@ function CredentialRow({
         <p className="text-sm font-medium leading-snug group-hover:text-primary transition-colors">
           {title}
         </p>
-        <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>
+        <p className="text-xs leading-relaxed text-muted-foreground mt-1">
+          {subtitle}
+        </p>
       </div>
 
       <ArrowUpRight
@@ -55,46 +57,41 @@ export function Credentials() {
   if (certifications.length === 0 && publications.length === 0) return null
 
   return (
-    <Section id="credentials" variant="muted">
-      <Container size="small">
+    <Section id="credentials">
+      <Container className="lg:grid lg:grid-cols-[2fr_3fr] lg:gap-12">
         <SectionHeader
+          className="lg:mb-0"
           eyebrow="Credentials"
           title="Certifications & Publications"
           description="Credentials that back the work — certifications earned and research published."
         />
 
-        {certifications.length > 0 && (
-          <div className="space-y-3 mb-6">
-            {certifications.map((cert) => (
-              <CredentialRow
-                key={cert.name}
-                icon={Award}
-                title={cert.name}
-                subtitle={`${cert.issuer} · ${formatDate(cert.date, {
-                  year: "numeric",
-                  month: "short",
-                })}`}
-                href={cert.credentialUrl}
-                ariaLabel={`Verify ${cert.name} on Credly`}
-              />
-            ))}
-          </div>
-        )}
+        <div className="space-y-3">
+          {certifications.map((cert) => (
+            <CredentialRow
+              key={cert.name}
+              icon={Award}
+              title={cert.name}
+              subtitle={`${cert.issuer} · ${formatDate(cert.date, {
+                year: "numeric",
+                month: "short",
+              })}`}
+              href={cert.credentialUrl}
+              ariaLabel={`Verify ${cert.name} on Credly`}
+            />
+          ))}
 
-        {publications.length > 0 && (
-          <div className="space-y-3">
-            {publications.map((pub) => (
-              <CredentialRow
-                key={pub.doi}
-                icon={FileText}
-                title={pub.title}
-                subtitle={`${pub.venue} · ${pub.year}`}
-                href={pub.doi}
-                ariaLabel={`Read ${pub.title} on IEEE Xplore`}
-              />
-            ))}
-          </div>
-        )}
+          {publications.map((pub) => (
+            <CredentialRow
+              key={pub.doi}
+              icon={FileText}
+              title={pub.title}
+              subtitle={`${pub.venue} · ${pub.year}`}
+              href={pub.doi}
+              ariaLabel={`Read ${pub.title} on IEEE Xplore`}
+            />
+          ))}
+        </div>
       </Container>
     </Section>
   )

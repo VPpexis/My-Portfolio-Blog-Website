@@ -13,6 +13,7 @@ export function AnimatedGreeting() {
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const id = setInterval(
       () => setIndex((i) => (i + 1) % greetings.length),
       3500
@@ -22,15 +23,13 @@ export function AnimatedGreeting() {
 
   return (
     <span
-      className="inline-grid justify-items-center align-baseline"
-      aria-live="polite"
-      aria-atomic="true"
+      className="inline-grid justify-items-start align-baseline"
+      aria-hidden="true"
     >
       {greetings.map((greeting, i) => (
         <span
           key={greeting.lang}
           lang={greeting.lang}
-          aria-hidden={i !== index}
           className={cn(
             "col-start-1 row-start-1 transition-all duration-900",
             i === index

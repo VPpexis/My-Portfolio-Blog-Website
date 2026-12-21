@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Calendar, Clock } from "lucide-react"
+import { ArrowUpRight, Calendar, Clock, Star } from "lucide-react"
 import {
   Card,
   CardContent,
@@ -10,14 +10,6 @@ import {
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { formatShortDate } from "@/lib/format"
-import { cn } from "@/lib/utils"
-
-export const categoryColorMap: Record<string, string> = {
-  DevOps: "border-l-cyan-500",
-  "Cloud Architecture": "border-l-violet-500",
-  Frontend: "border-l-emerald-500",
-  Tutorials: "border-l-amber-500",
-}
 
 export interface ArticlePost {
   title: string
@@ -31,57 +23,67 @@ export interface ArticlePost {
 }
 
 interface ArticleCardProps {
+  featured?: boolean
   post: ArticlePost
 }
 
-export function ArticleCard({ post }: ArticleCardProps) {
-  const accent = categoryColorMap[post.category] ?? "border-l-primary/30"
-
+export function ArticleCard({ post, featured = false }: ArticleCardProps) {
   return (
-    <Link href={`/blog/${post.slug}`} className="group block">
-      <Card
-        className={cn(
-          "h-full transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 border-l-2",
-          accent
-        )}
-      >
-        <CardHeader className="pb-2">
-          <div className="flex items-center gap-2 mb-1">
-            <Badge variant="secondary" className="font-mono text-[10px]">
+    <Link
+      href={`/blog/${post.slug}`}
+      className="group block rounded-xl"
+      aria-label={featured ? `Featured article: ${post.title}` : post.title}
+    >
+      <Card className="h-full gap-3 pt-5 transition-shadow group-hover:ring-primary/40 sm:pt-6">
+        <CardHeader className="gap-3 px-5 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-primary">
+            {featured && (
+              <span className="inline-flex items-center gap-1.5">
+                <Star className="size-3.5 fill-current" aria-hidden="true" />
+                Featured
+              </span>
+            )}
+            <Badge
+              variant="secondary"
+              className="bg-muted text-muted-foreground"
+            >
               {post.category}
             </Badge>
+            <ArrowUpRight className="ml-auto size-5" aria-hidden="true" />
           </div>
-          <CardTitle className="text-lg leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+          <CardTitle className="text-xl leading-snug font-semibold tracking-tight text-pretty transition-colors group-hover:text-primary">
             {post.title}
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <CardDescription className="text-sm leading-relaxed line-clamp-2">
+        <CardContent className="flex-1 px-5 pb-2 sm:px-6">
+          <CardDescription className="text-sm leading-relaxed">
             {post.description}
           </CardDescription>
         </CardContent>
-        <CardFooter className="flex-col items-start gap-3">
-          <div className="flex items-center gap-4 text-xs text-muted-foreground font-mono">
+        <CardFooter className="flex-col items-start gap-3 bg-transparent px-5 sm:px-6">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+              <Calendar className="size-3.5" aria-hidden="true" />
               {formatShortDate(post.date)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              <Clock className="size-3.5" aria-hidden="true" />
               {post.readingTime} min read
             </span>
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            {post.tags.map((tag) => (
-              <Badge
-                key={tag}
-                variant="outline"
-                className="text-[10px] px-1.5 py-0 font-mono hover:bg-muted transition-colors"
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
+          {!featured && (
+            <div className="flex flex-wrap gap-1.5">
+              {post.tags.map((tag) => (
+                <Badge
+                  key={tag}
+                  variant="outline"
+                  className="font-mono text-[10px]"
+                >
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+          )}
         </CardFooter>
       </Card>
     </Link>

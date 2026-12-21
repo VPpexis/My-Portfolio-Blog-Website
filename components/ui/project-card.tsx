@@ -57,7 +57,7 @@ function ProjectPreview({ project }: { project: Project }) {
           src={project.image}
           alt={`Preview of ${project.title}`}
           fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1152px) 50vw, 532px"
           className="object-cover transition-transform duration-500 group-hover/card:scale-105"
         />
       ) : (
@@ -113,9 +113,9 @@ export function ProjectCard({
     >
       <ProjectPreview project={project} />
 
-      <CardHeader>
+      <CardHeader className="px-5 sm:px-6">
         <div className="flex items-start justify-between gap-3">
-          <CardTitle className="text-lg leading-snug">{project.title}</CardTitle>
+          <CardTitle className="text-xl font-semibold leading-snug">{project.title}</CardTitle>
           {project.featured && (
             <Badge
               variant="secondary"
@@ -142,8 +142,8 @@ export function ProjectCard({
         )}
       </CardHeader>
 
-      <CardContent className="flex-1">
-        <CardDescription className="text-sm leading-relaxed line-clamp-3">
+      <CardContent className="flex-1 px-5 sm:px-6">
+        <CardDescription className="text-sm leading-relaxed">
           {project.description}
         </CardDescription>
 
@@ -178,7 +178,7 @@ export function ProjectCard({
         )}
       </CardContent>
 
-      <CardFooter className="justify-end gap-2">
+      <CardFooter className="flex-wrap justify-end gap-2 [&_[data-slot=button]]:min-h-9">
         {hasDetails && (
           <Button
             variant="ghost"

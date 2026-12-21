@@ -58,7 +58,7 @@ export default async function ArticlePage({ params }: PageProps) {
         </Link>
 
         <article>
-          <header className="mb-10">
+          <header className="mb-8 border-b pb-6">
             <div className="flex items-center gap-2 mb-4">
               <Badge variant="secondary" className="font-mono text-[10px]">
                 {post.category}
@@ -73,7 +73,7 @@ export default async function ArticlePage({ params }: PageProps) {
               {post.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground font-mono">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-muted-foreground font-mono">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-4 w-4" aria-hidden="true" />
                 {formatDate(post.date)}

@@ -62,8 +62,8 @@ export default async function TagArchivePage({ params }: PageProps) {
           Back to all articles
         </Link>
 
-        <div className="mb-12 text-center">
-          <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-4">
+        <div className="mb-8 text-center wrap-anywhere">
+          <p className="eyebrow mb-3">
             Tag
           </p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl font-mono">

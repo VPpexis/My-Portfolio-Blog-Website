@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export default function Loading() {
   return (
-    <section className="py-16 md:py-24 lg:py-32">
+    <section className="py-(--section-py)">
       <Container>
         <Skeleton className="h-9 w-64 mx-auto mb-10" />
 
