@@ -9,12 +9,12 @@ import { profile } from "@/data/metadata.json"
 export function Hero() {
   return (
     <section className="bg-linear-to-br from-background via-background to-primary/5">
-      <Container className="grid items-center gap-6 py-10 sm:py-14 md:grid-cols-[1.1fr_1fr] lg:py-16">
+      <Container className="grid items-center gap-6 pb-10 sm:pb-14 md:grid-cols-[1.1fr_1fr] lg:pb-16">
         <div>
           <p className="eyebrow flex items-center gap-3">
             <AnimatedGreeting />
             <span className="h-px w-8 bg-primary/50" />
-            {profile.title}
+            Computer Engineer
           </p>
           <h1 className="mt-5 max-w-[8.5ch] text-[clamp(2.75rem,14vw,4.5rem)] leading-[0.99] font-bold tracking-[-0.06em] md:text-[clamp(3.5rem,6.6vw,5.5rem)]">
             {profile.name}

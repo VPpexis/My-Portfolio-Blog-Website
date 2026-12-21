@@ -9,12 +9,20 @@ const baseUrl = (
     : "http://localhost:3000")
 ).replace(/\/+$/, "")
 
+// Preview builds can inherit the production site URL. Keep their cards on the
+// same deployment as the article while preserving the canonical site address.
+const socialBase =
+  process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : baseUrl
+
 export const siteConfig = {
   name: siteData.profile.name,
   title: siteData.profile.title,
   description: siteData.profile.description,
   url: baseUrl,
-  ogImage: `${baseUrl}/assets/covers/servers.jpg`,
+  socialBase,
+  ogImage: `${socialBase}/assets/covers/servers.jpg`,
   links: siteData.socials,
 } as const
 
@@ -52,7 +60,7 @@ export function createMetadata(options: PageMetadataOptions = {}): Metadata {
       type: options.type ?? "website",
       title,
       description,
-      url,
+      url: `${socialBase}${options.path ?? ""}`,
       siteName: siteConfig.name,
       locale: "en_US",
       images: [{ url: ogImage, width: 1200, height: 630, type: "image/jpeg", alt }],

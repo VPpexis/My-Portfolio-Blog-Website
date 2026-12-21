@@ -1,9 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Layers, Menu, X } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Container } from "./ui/container"
@@ -33,11 +34,7 @@ export function Navbar() {
           className="mr-auto flex items-center gap-2"
           onClick={() => setOpen(false)}
         >
-          <Layers
-            className="size-7 text-primary"
-            strokeWidth={2.5}
-            aria-hidden="true"
-          />
+          <Image src="/favicon.ico" alt="" width={32} height={32} unoptimized />
           <span className="text-xl font-bold tracking-tight">VPpexis</span>
         </Link>
 
