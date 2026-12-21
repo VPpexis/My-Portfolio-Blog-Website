@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params
   const post = posts.find((p) => p.slug === slug)
 
-  if (!post) return {}
+  if (!post || (process.env.NODE_ENV === "production" && post.isDraft)) return {}
 
   return createMetadata({
     title: post.title,
@@ -33,6 +33,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `/blog/${post.slug}`,
     type: "article",
     ogImage: `${siteConfig.url}/blog/${post.slug}/opengraph-image`,
+    twitterImage: `${siteConfig.url}/blog/${post.slug}/twitter-image`,
+    imageAlt: post.socialImage.alt,
     publishedTime: post.date,
     modifiedTime: post.updatedAt ?? post.date,
     tags: post.tags,
