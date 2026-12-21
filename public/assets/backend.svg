@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 580 460" fill="none">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.25" fill="#7d9fcf"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="edge"><ellipse cx="290" cy="230" rx="320" ry="250" fill="url(#fade)"/></mask>
+    <linearGradient id="top" x2=".9" y2="1">
+      <stop stop-color="#72b7ff"/><stop offset=".55" stop-color="#3777ff"/><stop offset="1" stop-color="#1645e9"/>
+    </linearGradient>
+    <linearGradient id="front">
+      <stop stop-color="#132e69"/><stop offset=".47" stop-color="#27498e"/><stop offset=".52" stop-color="#122b60"/><stop offset="1" stop-color="#091840"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".5" y2="1">
+      <stop stop-color="#80aaff"/><stop offset="1" stop-color="#f4faff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    <path id="face" d="M-127 -8 -15 -68Q0 -76 15 -68L127 -8Q142 0 127 8L15 68Q0 76 -15 68L-127 8Q-142 0 -127 -8Z"/>
+    <path id="rim" d="M-134.5 0V32Q-134.5 36 -127 40L-15 100Q0 108 15 100L127 40Q134.5 36 134.5 32V0Z"/>
+    <g id="lights">
+      <g transform="matrix(1 .54 0 1 -114 30)" fill="#85f8e5">
+        <circle r="3.4"/><circle cx="12" r="3.4"/><circle cx="24" r="3.4" fill="#7797de"/>
+        <rect x="50" y="-5" width="47" height="10" rx="4" fill="#0a1839"/>
+        <path d="M54 0H77" stroke="#4f90ff" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <path d="M24 80 114 32" stroke="#7797de" stroke-width="12" stroke-dasharray="2 4" opacity=".65"/>
+    </g>
+    <g id="server">
+      <use xlink:href="#rim" fill="url(#front)" stroke="#0a2154" stroke-width="2"/>
+      <use xlink:href="#face" fill="url(#steel)" stroke="#92b4fd" stroke-width="2"/>
+      <use xlink:href="#face" transform="scale(.83)" fill="#345db9"/>
+      <use xlink:href="#lights"/>
+    </g>
+    <g id="socket"><circle r="7" fill="#fff" stroke="#4784ff" stroke-width="2"/><circle r="3" fill="#2260ed"/></g>
+    <g id="tile">
+      <use xlink:href="#face" transform="translate(0 10) scale(.4)" fill="#bed2ff" stroke="#6e9cff" stroke-width="3"/>
+      <use xlink:href="#face" transform="scale(.4)" fill="#f8fbff" stroke="#6e9cff" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#dots)" opacity=".55" mask="url(#edge)" d="M0 0H580V460H0Z"/>
+  <!-- Network paths behind the rack -->
+  <g stroke="#739cf4" stroke-width="1.8" stroke-linejoin="round">
+    <path d="m69 172 50 27v60l109 59M486 94l-81 44v88l-68 36M334 309l66 35h61l40 22M206 288 65 364"/>
+    <path d="m43 227 178 96M184 47l202 109 148 79M41 317l475-254M199 424 538 240" stroke-dasharray="4 6" opacity=".65"/>
+    <path d="M293 400v31m138-158 74 40h47M318 97l71-39V25"/>
+  </g>
+  <use xlink:href="#socket" x="119" y="239"/>
+  <use xlink:href="#socket" x="65" y="364"/>
+  <use xlink:href="#socket" x="552" y="313"/>
+  <use xlink:href="#socket" x="389" y="25"/>
+  <use xlink:href="#socket" x="293" y="431"/>
+  <g transform="translate(290 0)">
+    <use xlink:href="#face" y="328" fill="#2755be" opacity=".3" filter="url(#blur)"/>
+    <use xlink:href="#server" y="286"/>
+    <use xlink:href="#server" y="207"/>
+    <g transform="translate(0 127)">
+      <use xlink:href="#rim" fill="#153cc3" stroke="#143fad" stroke-width="2"/>
+      <path d="M-134 0V32Q-134 36 -127 40L-15 100Q-8 104 0 104V0Z" fill="#2256ec"/>
+      <use xlink:href="#face" fill="url(#top)" stroke="#80bcff" stroke-width="2"/>
+      <use xlink:href="#face" transform="scale(.89)" stroke="#bddcff" opacity=".5"/>
+      <path d="M-30 -16 -57 0 -30 16M30 -16 57 0 30 16M11 -25 -11 25" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+      <use xlink:href="#lights"/>
+    </g>
+  </g>
+  <g stroke="#2359cf" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(69 162)">
+      <use xlink:href="#tile" stroke="none"/>
+      <path d="M-11 7a9 9 0 0 1-1-18 13 13 0 0 1 25 3 7.5 7.5 0 1 1 0 15Z"/>
+    </g>
+    <g transform="translate(486 84)">
+      <use xlink:href="#tile" stroke="none"/>
+      <path d="m-16 -12 10 9 -10 9M1 6h15"/>
+    </g>
+    <g transform="translate(500 362)">
+      <use xlink:href="#tile" stroke="none"/>
+      <ellipse cy="-15" rx="15" ry="6"/>
+      <path d="M-15 -15V4a15 6 0 0 0 30 0v-19M-15 -6a15 6 0 0 0 30 0"/>
+    </g>
+  </g>
+</svg>

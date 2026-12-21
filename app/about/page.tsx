@@ -66,14 +66,15 @@ export default function AboutPage() {
     <>
       <Section>
         <Container>
-          <div className="grid items-center gap-12 md:grid-cols-5">
-            <div className="md:col-span-3 text-center md:text-left">
+          <div className="grid items-center gap-7 lg:gap-12 md:grid-cols-5">
+            <div className="md:col-span-3 text-left">
               <PageHeader
                 align="left"
+                className="mb-5 md:mb-5"
                 eyebrow="About Me"
                 title="Engineer by training, builder by habit."
               />
-              <p className="text-lg leading-relaxed text-muted-foreground">
+              <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">
                 I&apos;m <strong>{siteData.profile.name}</strong>, a{" "}
                 {siteData.profile.title.toLowerCase()} who cares just as much
                 about how software ships as what it does. My focus is backend
@@ -87,7 +88,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="md:col-span-2 flex justify-center">
-              <div className="relative h-64 w-64 sm:h-72 sm:w-72 [clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)] bg-accent p-0.75 shadow-lg shadow-accent/20">
+              <div className="relative aspect-square w-full max-w-64 sm:max-w-72 [clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)] bg-accent p-0.75 shadow-lg shadow-accent/20">
                 <div className="relative h-full w-full overflow-hidden [clip-path:polygon(50%_0%,100%_25%,100%_75%,50%_100%,0%_75%,0%_25%)]">
                   <Image
                     src="/assets/personal_photo.jpg"
@@ -106,7 +107,7 @@ export default function AboutPage() {
 
       <Section variant="border">
         <Container>
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl text-center mb-10 md:mb-12">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl mb-6 sm:mb-8">
             What I Do
           </h2>
 
@@ -132,16 +133,16 @@ export default function AboutPage() {
 
       <Section variant="border">
         <Container>
-          <div className="grid items-center gap-12 md:grid-cols-2">
+          <div className="grid items-center gap-7 lg:gap-12 md:grid-cols-2">
             <div className="md:order-2">
               <HobbyCarousel images={imgCarousel} />
             </div>
 
-            <div className="text-center md:text-left md:order-1">
+            <div className="text-left md:order-1">
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl mb-6">
                 Beyond the Screen
               </h2>
-              <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">
+              <div className="space-y-4 text-base sm:text-lg leading-relaxed text-muted-foreground">
                 <p>
                   When I&apos;m not shipping code, I&apos;m usually staying
                   active. My ultimate reset buttons are fast-paced racket and
@@ -174,7 +175,7 @@ export default function AboutPage() {
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl mb-6">
               What I&apos;m Exploring Now
             </h2>
-            <p className="text-lg leading-relaxed text-muted-foreground mb-10">
+            <p className="text-base sm:text-lg leading-relaxed text-muted-foreground mb-10">
               Right now I&apos;m deepening my backend skills — building out a Go
               and PostgreSQL inventory API with lock-safe stock management,
               evolving this site toward a content-driven architecture, and

@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 
 export function ContactForm() {
   return (
-    <div className="rounded-xl border bg-card p-6 sm:p-8 shadow-sm">
+    <div className="rounded-xl border bg-card p-4 sm:p-8 shadow-sm">
       <h2 className="text-xl font-semibold mb-6">Send a message</h2>
 
       <form

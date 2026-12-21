@@ -16,6 +16,7 @@ export function ModeToggle() {
     <Button
       variant="ghost"
       size="icon"
+      className="size-11"
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       aria-pressed={isDark}

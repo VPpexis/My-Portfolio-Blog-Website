@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Section } from "@/components/ui/section"
 import { SectionHeader } from "@/components/ui/section-header"
-import { FeaturedPost } from "@/components/FeaturedPost"
+import { ArticleCard } from "@/components/ArticleCard"
 import { getFeaturedPosts } from "@/lib/posts"
 
 export function FeaturedBlog() {
@@ -23,7 +23,7 @@ export function FeaturedBlog() {
               variant="ghost"
               size="sm"
               asChild
-              className="hidden sm:inline-flex"
+              className="h-9 gap-2 px-1 text-primary"
             >
               <Link href="/blog">
                 View all
@@ -33,9 +33,9 @@ export function FeaturedBlog() {
           }
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
           {featured.map((post) => (
-            <FeaturedPost key={post.slug} post={post} />
+            <ArticleCard featured key={post.slug} post={post} />
           ))}
         </div>
       </Container>

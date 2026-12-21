@@ -151,9 +151,9 @@ export function BlogFilter({ posts }: BlogFilterProps) {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 wrap-anywhere">
       <div className="flex items-center gap-3">
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-1">
           <Search
             className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground pointer-events-none"
             aria-hidden="true"
@@ -163,7 +163,7 @@ export function BlogFilter({ posts }: BlogFilterProps) {
             placeholder="Search articles..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-10"
+            className="pl-9 pr-2"
             aria-label="Search articles"
           />
         </div>
@@ -172,7 +172,7 @@ export function BlogFilter({ posts }: BlogFilterProps) {
           <DialogTrigger asChild>
             <Button
               variant="outline"
-              className="h-11 shrink-0 gap-2 px-4 font-mono text-xs"
+              className="h-11 shrink-0 gap-2 px-3 font-mono text-xs"
               aria-label={`Open filters${activeFilterCount > 0 ? `, ${activeFilterCount} active` : ""}`}
             >
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -184,7 +184,7 @@ export function BlogFilter({ posts }: BlogFilterProps) {
               )}
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-md">
+          <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Filter articles</DialogTitle>
               <DialogDescription>
@@ -197,7 +197,7 @@ export function BlogFilter({ posts }: BlogFilterProps) {
                 <p className="font-mono text-xs font-semibold tracking-widest uppercase text-muted-foreground">
                   Sort by
                 </p>
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap gap-1.5">
                   <Chip
                     label="Newest first"
                     active={sortNewest}

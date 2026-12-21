@@ -1,48 +1,54 @@
+import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Container } from "@/components/ui/container"
 import { AnimatedGreeting } from "./AnimatedGreeting"
-import siteData from "@/data/metadata.json"
+import { profile } from "@/data/metadata.json"
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[60vh] flex-col items-center justify-center px-4 py-24 sm:px-6 lg:px-8 mb-12">
-      <div className="max-w-3xl text-center">
-        <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-4">
-          {siteData.profile.title}
-        </p>
-
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-balance">
-          <AnimatedGreeting />
-          <span className="block text-foreground">
-            I&apos;m {siteData.profile.name}
-          </span>
-        </h1>
-
-        <p className="mt-6 text-lg leading-relaxed text-muted-foreground max-w-2xl mx-auto text-balance">
-          {siteData.profile.description}
-        </p>
-
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button asChild size="lg">
-            <Link href="/projects">
-              View Projects
-              <ArrowRight className="h-4 w-4" />
+    <section className="bg-linear-to-br from-background via-background to-primary/5">
+      <Container className="grid items-center gap-6 pb-10 sm:pb-14 md:grid-cols-[1.1fr_1fr] lg:pb-16">
+        <div>
+          <p className="eyebrow flex items-center gap-3">
+            <AnimatedGreeting />
+            <span className="h-px w-8 bg-primary/50" />
+            Computer Engineer
+          </p>
+          <h1 className="mt-5 max-w-[8.5ch] text-[clamp(2.75rem,14vw,4.5rem)] leading-[0.99] font-bold tracking-[-0.06em] md:text-[clamp(3.5rem,6.6vw,5.5rem)]">
+            {profile.name}
+            <span className="text-primary">.</span>
+          </h1>
+          <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-pretty text-muted-foreground lg:text-lg">
+            {profile.description}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Button asChild size="lg">
+              <Link href="/projects">
+                View projects <ArrowRight />
+              </Link>
+            </Button>
+            <Button variant="outline" size="lg" asChild>
+              <Link href="/contact">Get in touch</Link>
+            </Button>
+            <Link
+              href="/about"
+              className="hidden min-[460px]:inline-flex md:hidden lg:inline-flex min-h-11 items-center gap-1 px-2 text-sm font-medium hover:text-primary"
+            >
+              About me <ArrowUpRight className="size-4" />
             </Link>
-          </Button>
-          <Button variant="outline" size="lg" asChild>
-            <Link href="/contact">Get In Touch</Link>
-          </Button>
-          <Button variant="ghost" size="lg" asChild>
-            <Link href="/about">
-              Learn More
-              <span aria-hidden="true" className="ml-1">
-                →
-              </span>
-            </Link>
-          </Button>
+          </div>
         </div>
-      </div>
+        <Image
+          src="/assets/backend.svg"
+          alt=""
+          width={580}
+          height={460}
+          loading="eager"
+          className="w-full max-w-xs justify-self-center sm:max-w-sm md:max-w-none"
+        />
+      </Container>
     </section>
   )
 }

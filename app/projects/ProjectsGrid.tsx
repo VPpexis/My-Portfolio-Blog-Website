@@ -3,7 +3,6 @@
 import { useState, useMemo } from "react"
 import { FolderGit } from "lucide-react"
 import { SiGithub } from "react-icons/si"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/empty-state"
 import { ProjectCard, type Project } from "@/components/ui/project-card"
@@ -98,22 +97,22 @@ export function ProjectsGrid() {
   return (
     <>
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-12">
-        <div className="rounded-xl border bg-card p-4 text-center">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl mx-auto mb-7">
+        <div className="rounded-xl border bg-card px-1 py-3 text-center">
           <p className="text-2xl font-bold">{projects.length}</p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">
+          <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wide">
             Projects
           </p>
         </div>
-        <div className="rounded-xl border bg-card p-4 text-center">
+        <div className="rounded-xl border bg-card px-1 py-3 text-center">
           <p className="text-2xl font-bold">{featuredCount}</p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">
+          <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wide">
             Featured
           </p>
         </div>
-        <div className="rounded-xl border bg-card p-4 text-center col-span-2 sm:col-span-1">
+        <div className="rounded-xl border bg-card px-1 py-3 text-center">
           <p className="text-2xl font-bold">{filters.length - 1}</p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider">
+          <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wide">
             Categories
           </p>
         </div>
@@ -121,26 +120,27 @@ export function ProjectsGrid() {
 
       {/* Filters */}
       <div
-        className="flex flex-wrap justify-center gap-2 mb-10"
+        className="flex flex-wrap justify-center gap-2 mb-6"
         role="group"
         aria-label="Filter projects by category"
       >
         {filters.map((filter) => (
-          <Badge
+          <Button
+            type="button"
             key={filter}
             variant={activeFilter === filter ? "default" : "outline"}
-            className="cursor-pointer h-9 px-4 text-xs font-medium transition-all"
+            className="cursor-pointer h-10 px-2 sm:px-4 text-xs font-medium transition-all"
             onClick={() => setActiveFilter(filter)}
             aria-pressed={activeFilter === filter}
           >
             {filter}
-          </Badge>
+          </Button>
         ))}
       </div>
 
       {/* Project grid */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filtered.map((project) => (
             <ProjectCard key={project.link} project={project} detailed />
           ))}

@@ -8,9 +8,10 @@ import { socialLinks } from "@/lib/socials"
 
 export function Contact() {
   return (
-    <Section id="contact">
+    <Section id="contact" variant="muted">
       <Container size="small">
         <SectionHeader
+          align="center"
           title="Get In Touch"
           description="I'm always open to new opportunities, collaborations, or just a friendly chat. Reach out through any of the channels below."
         />
