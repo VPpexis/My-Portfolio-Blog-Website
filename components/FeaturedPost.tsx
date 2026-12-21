@@ -51,7 +51,7 @@ export function FeaturedPost({ post }: FeaturedPostProps) {
             {post.description}
           </CardDescription>
         </CardContent>
-        <CardFooter className="items-center justify-between gap-3">
+        <CardFooter className="mt-auto items-center justify-between gap-3">
           <div className="flex items-center gap-4 text-xs text-muted-foreground font-mono">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
